@@ -1,7 +1,14 @@
 [project]
 name = "rag-search-engine"
 version = "0.1.0"
-description = "Add your description here"
+description = "Hoopla/Webflyx search engine: keyword, semantic, hybrid, and RAG retrieval"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "nltk==3.9.1",
+    "numpy==2.3.3",
+    "openai==2.44.0",
+    "pillow>=12.0.0",
+    "python-dotenv==1.1.0",
+    "sentence-transformers>=5.1.2",
+]

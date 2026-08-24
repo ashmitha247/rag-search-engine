@@ -5,7 +5,21 @@ build/
 dist/
 wheels/
 *.egg-info
-#project data
+
+# Project data and caches
 data/
+cache/
+*.pkl
+
 # Virtual environments
 .venv
+
+# Secrets
+.env
+.env.local
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
