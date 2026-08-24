@@ -1,0 +1,50 @@
+x-search: &search
+  build: .
+  image: hoopla-search:local
+  working_dir: /app
+  volumes:
+    - ./data:/app/data
+    - ./cache:/app/cache
+    - hf-cache:/root/.cache/huggingface
+  env_file:
+    - path: .env
+      required: false
+
+services:
+  keyword-search:
+    <<: *search
+    entrypoint: ["uv", "run", "cli/keyword_search_cli.py"]
+    command: ["--help"]
+
+  semantic-search:
+    <<: *search
+    entrypoint: ["uv", "run", "cli/semantic_search_cli.py"]
+    command: ["--help"]
+
+  hybrid-search:
+    <<: *search
+    entrypoint: ["uv", "run", "cli/hybrid_search_cli.py"]
+    command: ["--help"]
+
+  rag:
+    <<: *search
+    entrypoint: ["uv", "run", "cli/augmented_generation_cli.py"]
+    command: ["--help"]
+
+  evaluation:
+    <<: *search
+    entrypoint: ["uv", "run", "cli/evaluation_cli.py"]
+    command: ["--help"]
+
+  agent:
+    <<: *search
+    entrypoint: ["uv", "run", "cli/agentic_search_cli.py"]
+    command: ["--help"]
+
+  multimodal:
+    <<: *search
+    entrypoint: ["uv", "run", "cli/multimodal_search_cli.py"]
+    command: ["--help"]
+
+volumes:
+  hf-cache:
